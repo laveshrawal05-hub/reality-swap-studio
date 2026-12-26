@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111827">
+<meta name="description" content="Lightweight local video compositing studio.">
+<title>Reality Swap Studio</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top"><div class="logo">RS</div><div><h1>Reality Swap Studio</h1><p>Lightweight video editor · Alpha 0.2</p></div><span class="pill">ON DEVICE</span></header>
+<main class="wrap">
+<section class="card intro"><p class="eyebrow">PERSONAL VIDEO STUDIO</p><h2>Change the face. Keep the moment.</h2><p>Import a video, choose a face image, and optionally change the background. Your media stays in this browser.</p><div class="privacy">● Local processing · No media uploads</div></section>
+<section class="card"><div class="heading"><b>1</b><div><h2>Original video</h2><p>Start with a short, front-facing clip.</p></div></div><label class="pick" for="videoFile"><span>▶</span><div><strong>Choose video</strong><small>MP4 / WebM / phone video</small></div></label><input id="videoFile" type="file" accept="video/*" hidden><p class="filename" id="videoName">No video selected</p></section>
+<section class="card"><div class="heading"><b>2</b><div><h2>Face image</h2><p>Use a close-up portrait or transparent character-head PNG.</p></div></div><label class="pick" for="faceFile"><span>＋</span><div><strong>Choose face image</strong><small>JPG / PNG / WebP</small></div></label><input id="faceFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><p class="filename" id="faceName">No image selected</p><div class="face-preview" id="facePreviewWrap" hidden><img id="facePreview" alt="Selected face image preview"><span>Selected face image</span></div>
+<div class="row"><label for="faceMode">Image format</label><select id="faceMode"><option value="photo">Photo face — oval crop</option><option value="head">Transparent character head PNG</option></select></div>
+<div class="slider"><label for="scale">Size <output id="scaleOut">100%</output></label><input id="scale" type="range" min="70" max="140" value="100"></div>
+<div class="slider"><label for="vertical">Vertical position <output id="verticalOut">0</output></label><input id="vertical" type="range" min="-25" max="25" value="0"></div>
+<p class="hint">The selected image appears in a thumbnail immediately. After face detection, it is positioned over the tracked face.</p></section>
+<section class="card"><div class="heading"><b>3</b><div><h2>Background studio</h2><p>Keep the source scene, use a preset, or import your own.</p></div></div>
+<div class="row"><label for="backgroundMode">Background</label><select id="backgroundMode"><option value="original">Original background</option><option value="studio">Soft grey studio</option><option value="midnight">Midnight blue</option><option value="sunset">Warm sunset</option><option value="forest">Forest green</option><option value="custom">Custom photo</option></select></div>
+<label class="pick secondary" for="backgroundFile"><span>▧</span><div><strong>Import background</strong><small>Choose a photo from your phone</small></div></label><input id="backgroundFile" type="file" accept="image/*" hidden><p class="filename" id="backgroundName">No background selected</p>
+<div class="row"><label for="look">Simple effect</label><select id="look"><option value="natural">Natural</option><option value="warm">Warm cinematic</option><option value="cool">Cool cinematic</option><option value="soft">Soft focus</option><option value="mono">Black & white</option></select></div>
+<p class="hint">Person cut-out uses an optional segmentation model. First download requires Wi-Fi.</p></section>
+<section class="card"><div class="heading"><b>4</b><div><h2>Preview and export</h2><p>Use 5–10 seconds for the first phone test.</p></div></div>
+<div class="preview"><canvas id="canvas" width="640" height="360"></canvas><div id="empty" class="empty"><strong>Your preview appears here</strong><small>Choose a video to begin.</small></div><span class="edited">EDITED MEDIA</span></div><video id="video" playsinline webkit-playsinline preload="metadata"></video>
+<div class="status"><i id="statusDot"></i><span id="status" role="status" aria-live="polite">Select a video to begin.</span></div>
+<div class="buttons"><button id="loadFace" class="secondaryBtn" disabled>Load face engine</button><button id="play" class="primaryBtn" disabled>▶ Play preview</button></div><button id="loadBackground" class="secondaryBtn full" disabled>Load background engine</button><button id="export" class="exportBtn" disabled>Export edited video</button>
+<label class="consent"><input id="consent" type="checkbox"><span>I own this media or have permission to edit and use it.</span></label>
+<p class="warning">Alpha limitation: this version aligns and blends a selected image using facial landmarks. It is not neural identity transfer. A single frontal image may not look natural during large head turns. Export is labelled as edited media.</p>
+</section>
+<section class="card"><h2>Lite mode</h2><div class="stats"><div><strong>480p</strong><small>Preview target</small></div><div><strong>12 FPS</strong><small>Export target</small></div><div><strong>1 face</strong><small>At a time</small></div></div><p class="hint">Actual performance and video format depend on your Chrome version and phone hardware.</p></section>
+<footer>Reality Swap Studio · Alpha 0.2 · Use only footage and faces you are authorised to edit.</footer>
+</main><script type="module" src="./app.js"></script>
+</body></html>
